@@ -1,0 +1,21 @@
+import { Role } from "@prisma/client";
+import { IsEmail, IsEnum, IsNotEmpty, IsString } from "class-validator";
+export class AuthDto {
+
+    @IsEmail()
+    @IsNotEmpty()
+
+    email: string;
+
+    @IsNotEmpty()
+    @IsString()
+    password: string;
+
+    @IsNotEmpty()
+    @IsString()
+    fullName: string;
+
+    @IsNotEmpty()
+    @IsEnum(Role)
+    role: Role;
+}
